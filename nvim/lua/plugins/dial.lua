@@ -1,28 +1,38 @@
 return {
   'monaqa/dial.nvim',
-  opts = function()
+  config = function()
     local augend = require('dial.augend')
+    local augends = require('dial.config').augends
 
-    return {
-      groups = {
-        default = {
-          augend.integer.alias.decimal,
-          augend.integer.alias.decimal_int,
-          augend.integer.alias.hex,
-          augend.date.alias["%Y/%m/%d"],
-          augend.constant.alias.bool,
-        }
-      }
+    local defaults = {
+      augend.integer.alias.decimal,
+      augend.integer.alias.decimal_int,
+      augend.integer.alias.hex,
+      augend.integer.alias.binary,
+      augend.semver.alias.semver,
+      augend.date.alias["%Y/%m/%d"],
+      augend.date.alias["%Y-%m-%d"],
+      augend.constant.alias.bool,
+      augend.constant.alias.en_weekday_full,
+      augend.constant.new({
+        elements = { "&&", "||" },
+        word = false,
+        cyclic = true,
+      }),
     }
-  end,
-  config = function(_, opts)
-    for name, group in pairs(opts.groups) do
-      if name ~= "default" then
-        vim.list_extend(group, opts.groups.default)
-      end
-    end
 
-    require('dial.config').augends:register_group(opts.groups)
+    augends:register_group({
+      default = defaults
+    })
+
+    augends:on_filetype({
+      typescript = vim.tbl_extend('force', defaults, {
+        augend.constant.new { elements = { "let", "const" } },
+      }),
+      cs = vim.tbl_extend('force', defaults, {
+        augend.constant.new { elements = { "public", "private" } }
+      })
+    })
   end,
   keys = {
     { '<C-a>', function() require('dial.map').manipulate('increment', 'normal') end },

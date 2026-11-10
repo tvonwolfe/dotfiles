@@ -3,7 +3,6 @@ return {
   dependencies = {
     'linrongbin16/lsp-progress.nvim',
     'nvim-tree/nvim-web-devicons',
-    'AndreM222/copilot-lualine'
   },
   config = function()
     local lualine = require('lualine')
@@ -25,10 +24,6 @@ return {
         component_separators = '',
         section_separators = '',
         disabled_filetypes = {
-          'Avante',
-          'AvanteInput',
-          'AvanteSelectedFiles',
-          'AvanteTodos',
           'neotest-summary',
           'NvimTree',
           'man',
@@ -51,7 +46,6 @@ return {
           },
         },
         lualine_x = {
-          { 'copilot',             fmt = fmt(70) },
           { lsp_progress.progress, fmt = fmt(70) },
           { 'filetype',            fmt = fmt(50) }
         }

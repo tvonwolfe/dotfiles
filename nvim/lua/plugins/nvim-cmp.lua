@@ -44,7 +44,6 @@ return {
               }
             }
           },
-          { name = 'copilot' },
           { name = 'nvim_lua' },
           { name = 'buffer' },
           { name = 'path' },
