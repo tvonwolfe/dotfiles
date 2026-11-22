@@ -11,6 +11,7 @@ return {
     local kanagawa = require('kanagawa')
     kanagawa.setup({
       compile = true,
+      theme = "dragon",
       colors = {
         theme = {
           all = {
@@ -50,7 +51,7 @@ return {
     })
 
     require('plugin.colorscheme').setup({
-      dark = 'kanagawa',
+      dark = 'kanagawa-dragon',
       light = 'rose-pine',
       on_set_colorscheme = function()
         -- for some reason, these plugins don't play nicely with this setup
