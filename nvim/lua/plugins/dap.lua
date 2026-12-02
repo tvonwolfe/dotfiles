@@ -34,10 +34,10 @@ return {
         host = "127.0.0.1",
         port = port,
         executable = {
-          command = "bundle",
+          command = "rdbg",
           args = {
-            "exec",
-            "rdbg",
+            -- "exec",
+            -- "rdbg",
             "-n",
             "--open",
             "--port",

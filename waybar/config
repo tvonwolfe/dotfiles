@@ -12,6 +12,9 @@
     "custom/media"
   ],
   "modules-right": [
+    "custom/tasks",
+    "custom/weather",
+    "idle_inhibitor",
     "pulseaudio",
     "network",
     "cpu",
@@ -19,7 +22,6 @@
     "temperature",
     "backlight",
     "battery",
-    "battery#bat2",
     "clock",
     "tray"
   ],
@@ -39,6 +41,19 @@
   //         "default": ""
   //     }
   // },
+  "custom/tasks": {
+    "format": "✔ {}",
+    "exec": "task due.before:tomorrow and \\(status:pending or status:active \\) count",
+    "on-click": "$HOME/.config/waybar/tasks.sh",
+    "interval": 5,
+    "tooltip": false
+  },
+  "custom/weather": {
+    "format": "{}",
+    "interval": 3600,
+    "exec": "curl https://wttr.in?format=1",
+    "tooltip": false
+  },
   "sway/mode": {
     "format": "<span style=\"italic\">{}</span>"
   },
@@ -141,9 +156,6 @@
       "",
       ""
     ]
-  },
-  "battery#bat2": {
-    "bat": "BAT2"
   },
   "network": {
     // "interface": "wlp2*", // (Optional) To force the use of this interface

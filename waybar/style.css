@@ -5,14 +5,14 @@
 }
 
 window#waybar {
-  background: rgba(0, 0, 0, 1.0);
-  color: #DDD;
+  background: #0d0c0c;
+  color: #c5c9c5;
 }
 
 #workspaces button {
   padding: 0 5px;
   background: transparent;
-  color: white;
+  color: #c5c9c5;
   border-top: 2px solid transparent;
 }
 
@@ -22,14 +22,14 @@ window#waybar {
 }
 
 #workspaces button.focused {
-  color: white;
+  color: #c5c9c5;
   font-weight: bold;
-  border-top: 2px solid white;
+  border-top: 2px solid #c5c9c5;
 }
 
 #mode {
   background: #64727D;
-  border-bottom: 3px solid white;
+  border-bottom: 3px solid #c5c9c5;
 }
 
 #clock,
@@ -42,6 +42,7 @@ window#waybar {
 #backlight,
 #temperature,
 #tray,
+#custom-weather,
 #mode {
   margin: 0 8px;
 }
